@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickNotes</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-logo" aria-hidden="true">✎</span>
+        <span class="brand-name">QuickNotes</span>
+      </a>
+
+      <button type="button" class="btn btn-primary" data-action="new-note">+ New Note</button>
+
+      <nav class="workspace-nav" aria-label="Workspace">
+        <ul>
+          <li><button type="button" class="nav-item is-active" data-view="all" aria-current="page">All Notes</button></li>
+          <li><button type="button" class="nav-item" data-view="pinned">Pinned</button></li>
+          <li><button type="button" class="nav-item" data-view="recent">Recently Edited</button></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button type="button" class="nav-item" data-action="open-settings">Settings</button>
+        <button type="button" class="nav-item" data-action="toggle-theme" aria-pressed="false">Light mode</button>
+      </div>
+
+      <div class="profile">
+        <span class="avatar" aria-hidden="true">Q</span>
+        <p><strong class="workspace-name">My Workspace</strong> <small>Personal Account</small></p>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <h1 id="page-title">All Notes</h1>
+        <search class="search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="search" id="search-input" placeholder="Search notes" aria-label="Search notes">
+        </search>
+        <button type="button" class="btn btn-primary topbar-new" data-action="new-note">+ New Note</button>
+      </header>
+
+      <main class="content">
+        <section class="dashboard" aria-labelledby="notes-heading">
+          <div class="section-header">
+            <h2 id="notes-heading">Your notes</h2>
+            <p id="notes-count" aria-live="polite">3 notes</p>
+          </div>
+
+          <!-- Static placeholders: JavaScript will replace these -->
+          <ul class="notes-grid" id="notes-grid">
+            <li>
+              <article class="note-card is-pinned" data-note-id="1">
+                <header class="note-card-header">
+                  <h3 class="note-title"><button type="button" data-action="open-note">Project ideas</button></h3>
+                  <span class="pin-indicator">📌 Pinned</span>
+                  <button type="button" class="icon-btn" data-action="note-options" aria-label="Options for Project ideas">⋯</button>
+                </header>
+                <p class="note-preview">A habit tracker, a recipe box and a tiny budgeting tool.</p>
+                <footer>Edited <time datetime="2026-12-31">31 Dec 2026</time></footer>
+              </article>
+            </li>
+            <li>
+              <article class="note-card" data-note-id="2">
+                <header class="note-card-header">
+                  <h3 class="note-title"><button type="button" data-action="open-note">Meeting notes</button></h3>
+                  <span class="pin-indicator" hidden>📌 Pinned</span>
+                  <button type="button" class="icon-btn" data-action="note-options" aria-label="Options for Meeting notes">⋯</button>
+                </header>
+                <p class="note-preview">Agree on the launch checklist and assign owners.</p>
+                <footer>Edited <time datetime="2026-12-29">29 Dec 2026</time></footer>
+              </article>
+            </li>
+            <li>
+              <article class="note-card" data-note-id="3">
+                <header class="note-card-header">
+                  <h3 class="note-title"><button type="button" data-action="open-note">Reading list</button></h3>
+                  <span class="pin-indicator" hidden>📌 Pinned</span>
+                  <button type="button" class="icon-btn" data-action="note-options" aria-label="Options for Reading list">⋯</button>
+                </header>
+                <p class="note-preview">Books and articles to get through this month.</p>
+                <footer>Edited <time datetime="2026-12-27">27 Dec 2026</time></footer>
+              </article>
+            </li>
+          </ul>
+        </section>
+
+        <section class="empty-state" id="empty-state" aria-labelledby="empty-title" hidden>
+          <span class="empty-icon" aria-hidden="true">🗒️</span>
+          <h2 id="empty-title">No notes yet</h2>
+          <p>Create your first note to start capturing ideas.</p>
+          <button type="button" class="btn btn-primary" data-action="new-note">Create a note</button>
+        </section>
+
+        <section class="editor" id="note-editor" aria-labelledby="editor-heading" hidden>
+          <header class="editor-toolbar">
+            <h2 id="editor-heading">Edit note</h2>
+            <output id="save-status">Saved</output>
+            <button type="button" data-action="toggle-pin" aria-pressed="false">Pin</button>
+            <button type="button" data-action="delete-note">Delete</button>
+            <button type="button" data-action="close-editor">Close</button>
+          </header>
+          <input type="text" id="note-title" placeholder="Untitled note" aria-label="Note title">
+          <textarea id="note-content" rows="16" placeholder="Start writing…" aria-label="Note content"></textarea>
+          <p class="char-count"><span id="char-count">0</span> characters</p>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
